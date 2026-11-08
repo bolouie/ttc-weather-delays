@@ -1,0 +1,25 @@
+[project]
+name = "ttc-weather-delays"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Bo Louie", email = "bo.louie.dev@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "pandas>=3.0.5",
+]
+
+[project.scripts]
+ttc-weather-delays = "ttc-weather-delays:main"
+
+[build-system]
+requires = ["uv_build>=0.12.13,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "jupyter>=1.1.1",
+    "nbstripout>=0.9.1",
+]
