@@ -1857,6 +1857,7 @@ dependencies = [
 
 [package.dev-dependencies]
 dev = [
+    { name = "ipykernel" },
     { name = "jupyter" },
     { name = "nbstripout" },
 ]
@@ -1866,6 +1867,7 @@ requires-dist = [{ name = "pandas", specifier = ">=3.0.5" }]
 
 [package.metadata.requires-dev]
 dev = [
+    { name = "ipykernel", specifier = ">=7.4.0" },
     { name = "jupyter", specifier = ">=1.1.1" },
     { name = "nbstripout", specifier = ">=0.9.1" },
 ]
