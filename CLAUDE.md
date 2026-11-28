@@ -40,9 +40,11 @@ Each notebook ends with a "Continue to …" link to the next page.
 
 ```
 data/raw/  (TTC CSV, cached weather JSON)
-   └─ 01_data.ipynb ─→ data/processed/ttc_weather_daily.csv   (one row per day, 638 rows)
-                          ├─ 02_explore.ipynb
-                          └─ 03_model.ipynb
+   └─ 01_data.ipynb ─┬→ data/processed/ttc_weather_daily.csv   (one row per day, 638 rows)
+                     │     ├─ 02_explore.ipynb
+                     │     └─ 03_model.ipynb
+                     └→ data/processed/ttc_delays_waited.csv   (one row per delay, 16,554 rows)
+                           └─ 02_explore.ipynb
 ```
 
 - **Grain matters.** The TTC CSV has one row per incident. Weather and the daily table have one row per day. Say which grain a table is at whenever it changes.
@@ -51,7 +53,7 @@ data/raw/  (TTC CSV, cached weather JSON)
 - Notebooks 02 and 03 read the processed CSV. They never re-clean raw data.
 - The weather API is called once, and the JSON is cached in `data/raw/`. Don't delete it or re-fetch.
 
-**Cleaning decisions (already made, keep them):** 0-minute incidents are excluded from the daily count because riders didn't wait. Trace precipitation (flag `T`) counts as 0. A blank gust means a calm day (gusts are only recorded above about 30 km/h). Snow on ground from May to Oct counts as 0.
+**Cleaning decisions (already made, keep them):** 0-minute incidents are excluded from the daily count because riders didn't wait. Trace precipitation (flag `T`) counts as 0. A blank gust means a calm day (gusts are only recorded above about 30 km/h). Snow on ground from May to Oct counts as 0. Line codes become rider names (Line 1 Yonge-University, Line 2 Bloor-Danforth, Line 4 Sheppard); the 6 delays with a blank or bus/streetcar route in Line are labelled "Unknown", not dropped, so totals match the daily table.
 
 ## How we work
 
