@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Data</title><script src="https://cdn.tailwindcss.com/3.4.17?plugins=typography"></script><script charset="utf-8" src="https://cdn.plot.ly/plotly-4.1.1.min.js"></script>
+</head>
+<body class="bg-white">
+<main class="prose prose-slate lg:prose-lg max-w-3xl mx-auto px-4 py-10">
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=0"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h1 id="Data">Data<a class="anchor-link" href="#Data"></a></h1><p>This page covers where the data comes from and how I cleaned it before analysis. It combines TTC subway delay records with daily weather for Toronto.</p>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=1"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="Sources">Sources<a class="anchor-link" href="#Sources"></a></h2><ul>
+<li><strong>TTC Subway Delay Data</strong> from Toronto Open Data, 2025 onward.</li>
+<li><strong>Daily climate data</strong> from Environment Canada, pulled through the GeoMet API.<ul>
+<li>Toronto City (Climate ID: <code>6158355</code>)</li>
+<li>Toronto Pearson (Climate ID: <code>6158731</code>)</li>
+</ul>
+</li>
+</ul>
+<p>The TTC delay data runs from January 1, 2025 to September 30, 2026. Weather data was pulled through November 2, 2026, so the analysis uses the 638 days where both overlap.</p>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=2"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="Why-two-weather-stations">Why two weather stations<a class="anchor-link" href="#Why-two-weather-stations"></a></h2><p>Toronto City is the closest station to the subway, and it records temperature and precipitation. It doesn't record snowfall or wind gusts, so those come from Pearson. I join the two stations by date.</p>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=3">
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=4"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="Weather">Weather<a class="anchor-link" href="#Weather"></a></h2>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=5"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h3 id="How-the-weather-is-loaded">How the weather is loaded<a class="anchor-link" href="#How-the-weather-is-loaded"></a></h3><p>I fetch each station from the API once and save the response as raw JSON. Every rebuild of this site reads from those saved files, so the numbers don't change between builds.</p>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=6">
+</div>
+<div class="cell border-box-sizing code_cell rendered celltag_hide-output" id="cell-id=7">
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=8"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<p>Toronto City weather covers 671 days with no duplicate dates. Temperature and precipitation are missing on 9 of those days.</p>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered celltag_hide-output" id="cell-id=9">
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=10"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<p>Pearson weather covers the same 671 days. Snowfall is missing on just 1 day. Wind gusts are blank on 144, about one day in five, because Environment Canada only records a gust above about 30 km/h.</p>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=11"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h3 id="Filling-in-the-missing-weather">Filling in the missing weather<a class="anchor-link" href="#Filling-in-the-missing-weather"></a></h3><p>Environment Canada's data has a few gaps, and each one needed a decision. When it marks a day with <code>T</code>, for trace, the amount was too small to measure, so I count that day as dry. Gusts only get recorded above about 30 km/h (the smallest one in the data is 31), so a blank gust means a calm day and I fill it with 0 km/h. That's 132 of my 638 days.</p>
+<p>The other two fixes are small. On 9 days the Toronto City station is missing temperature or precipitation, so I borrow Pearson's reading from the same day. And on Feb 25, 2025, snowfall is blank, but Pearson recorded only 0.2 mm of precipitation. Even if all of it fell as snow, that's about 0.2 cm, so I fill it with 0.</p>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered celltag_hide-output" id="cell-id=12">
+</div>
+<div class="cell border-box-sizing code_cell rendered celltag_hide-output" id="cell-id=13">
+</div>
+<div class="cell border-box-sizing code_cell rendered celltag_hide-output" id="cell-id=14">
+</div>
+<div class="cell border-box-sizing code_cell rendered celltag_hide-output" id="cell-id=15">
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=16"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="TTC-delays">TTC delays<a class="anchor-link" href="#TTC-delays"></a></h2>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered celltag_hide-output" id="cell-id=17">
+</div>
+<div class="cell border-box-sizing code_cell rendered celltag_hide-output" id="cell-id=18">
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=19"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<p>Many logged incidents have 0 minutes of delay. In the first 10 rows alone, 6 do. They were logged but didn't hold a train, so riders didn't wait, and I leave them out.</p>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=20">
+</div>
+<div class="cell border-box-sizing code_cell rendered celltag_hide-output" id="cell-id=21">
+</div>
+<div class="cell border-box-sizing code_cell rendered celltag_hide-output" id="cell-id=22">
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=23"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<p>About two of every three logged incidents didn't delay anyone, so I counted only the ones where riders waited.</p>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered celltag_hide-output" id="cell-id=24">
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=25"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<p>Between January 2025 and September 2026, riders waited through 16,554 delays, about 26 every day. Counting them day by day lets me line up each one with the weather on the day it happened.</p>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=26"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="Merge-and-save">Merge and save<a class="anchor-link" href="#Merge-and-save"></a></h2>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered celltag_hide-output" id="cell-id=27">
+</div>
+<div class="cell border-box-sizing code_cell rendered celltag_hide-output" id="cell-id=28">
+</div>
+<div class="cell border-box-sizing code_cell rendered celltag_hide-output" id="cell-id=29">
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=30"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<p>With the delays and weather lined up, all 16,554 delays are still there, so nothing got lost along the way. Each of the 638 days now has its weather (temperature, precipitation, snowfall and wind gust) next to how many delays it had and how many minutes they added up to. Thanks to the fixes above, no day has a blank anymore.</p>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=31"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h3 id="Keeping-every-delay-for-the-time-of-day-and-line-charts">Keeping every delay for the time-of-day and line charts<a class="anchor-link" href="#Keeping-every-delay-for-the-time-of-day-and-line-charts"></a></h3>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered celltag_hide-output" id="cell-id=32">
+</div>
+<div class="cell border-box-sizing code_cell rendered celltag_hide-output" id="cell-id=33">
+</div>
+<div class="cell border-box-sizing code_cell rendered celltag_hide-output" id="cell-id=34">
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=35"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<p>A daily total can tell you a Monday was rough, but not whether the delays hit during the morning rush or which line they were on. So I also kept all 16,554 delays one by one, each with the time it happened and its subway line.</p>
+</div>
+</div>
+</div></main>
+</body>
+</html>

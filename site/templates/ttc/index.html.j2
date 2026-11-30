@@ -1,0 +1,50 @@
+{#- The site's page template: nbconvert's "basic" cells inside a plain web page frame -#}
+{%- extends 'basic/index.html.j2' -%}
+
+{#- Page title: the notebook's first "# " heading, or the notebook's file name if it has none -#}
+{%- macro page_title() -%}
+  {%- set found = namespace(title=resources['metadata']['name']) -%}
+  {%- set done = namespace(value=false) -%}
+  {%- for cell in nb.cells if cell.cell_type == 'markdown' and not done.value -%}
+    {%- for line in cell.source.splitlines() if line.startswith('# ') and not done.value -%}
+      {%- set found.title = line[2:].strip() -%}
+      {%- set done.value = true -%}
+    {%- endfor -%}
+  {%- endfor -%}
+  {{- found.title | escape_html_keep_quotes -}}
+{%- endmacro -%}
+
+{%- block header -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ page_title() }}</title>
+{#- Tailwind v3 Play CDN: the CDN build that can load the typography plugin -#}
+<script src="https://cdn.tailwindcss.com/3.4.17?plugins=typography"></script>
+{#- Plotly.js, pinned to the version bundled with our installed plotly -#}
+<script src="https://cdn.plot.ly/plotly-4.1.1.min.js" charset="utf-8"></script>
+</head>
+<body class="bg-white">
+<main class="prose prose-slate lg:prose-lg max-w-3xl mx-auto px-4 py-10">
+{%- endblock header -%}
+
+{#- Keep typography styles away from Plotly charts so they draw as Plotly intends -#}
+{%- block output_group -%}
+  {%- set chart = namespace(found=false) -%}
+  {%- for output in cell.outputs -%}
+    {%- if 'plotly-graph-div' in (output.get('data', {}).get('text/html', '') | string) -%}
+      {%- set chart.found = true -%}
+    {%- endif -%}
+  {%- endfor -%}
+<div class="{{ 'not-prose my-8' if chart.found else '' }}">
+{{ super() }}
+</div>
+{%- endblock output_group -%}
+
+{%- block footer -%}
+</main>
+</body>
+</html>
+{%- endblock footer -%}

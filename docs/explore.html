@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>How the weather changes a rider's day</title><script src="https://cdn.tailwindcss.com/3.4.17?plugins=typography"></script><script charset="utf-8" src="https://cdn.plot.ly/plotly-4.1.1.min.js"></script>
+</head>
+<body class="bg-white">
+<main class="prose prose-slate lg:prose-lg max-w-3xl mx-auto px-4 py-10">
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=0"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h1 id="How-the-weather-changes-a-rider's-day">How the weather changes a rider's day<a class="anchor-link" href="#How-the-weather-changes-a-rider's-day"></a></h1><blockquote>
+<p>INTRO (Bo): one or two sentences on what this page answers.</p>
+</blockquote>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=1">
+</div>
+<div class="cell border-box-sizing code_cell rendered celltag_hide-output" id="cell-id=2">
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=3"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="Do-snowy,-very-cold-or-wet-days-cost-riders-more-time?">Do snowy, very cold or wet days cost riders more time?<a class="anchor-link" href="#Do-snowy,-very-cold-or-wet-days-cost-riders-more-time?"></a></h2>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered celltag_hide-output" id="cell-id=4">
+</div>
+<div class="cell border-box-sizing code_cell rendered celltag_hide-output" id="cell-id=5">
+</div>
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=6">
+<div class="not-prose my-8">
+<div class="output_wrapper">
+<div class="output">
+<div class="output_area">
+<div class="output_html rendered_html output_subarea"> <script>
+        window.PlotlyConfig = {MathJaxConfig: 'local'};
+        if (window.MathJax && window.MathJax.Hub && window.MathJax.Hub.Config) {window.MathJax.Hub.Config({SVG: {font: "STIX-Web"}});}
+        </script>
+<script type="module">import "https://cdn.plot.ly/plotly-4.1.1.min"</script>
+</div>
+</div>
+<div class="output_area">
+<div class="output_html rendered_html output_subarea"><div style="height:600px; width:100%;"> <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script><script>if (window.MathJax && window.MathJax.Hub && window.MathJax.Hub.Config) {window.MathJax.Hub.Config({SVG: {font: "STIX-Web"}});}</script> <script>window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
+<script charset="utf-8" crossorigin="anonymous" integrity="sha256-O24V1F27f8pb0glCkelh3cVHLNiHAJ5gCaVtq2aNch8=" src="https://cdn.plot.ly/plotly-4.1.1.min.js"></script> <div class="plotly-graph-div" id="1c0d11fa-5e6b-452a-a2a5-67197af7f1bd" style="height:100%; width:100%;"></div> <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("1c0d11fa-5e6b-452a-a2a5-67197af7f1bd")) {                    Plotly.newPlot(                        "1c0d11fa-5e6b-452a-a2a5-67197af7f1bd",                        [{"customdata":{"dtype":"i2","bdata":"IgK1AA==","shape":"1, 2"},"hovertemplate":"Delay minutes on a typical day=%{y}\u003cbr\u003eDays=%{customdata[0]}\u003cbr\u003eAverage delay minutes=%{customdata[1]}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"Normal","marker":{"color":"#9ca3af","pattern":{"shape":""}},"name":"Normal","orientation":"v","showlegend":true,"textposition":"outside","x":["Normal"],"xaxis":"x","y":{"dtype":"i2","bdata":"pgA="},"yaxis":"y","type":"bar","texttemplate":"%{y} min"},{"customdata":{"dtype":"i2","bdata":"JABeAQ==","shape":"1, 2"},"hovertemplate":"Delay minutes on a typical day=%{y}\u003cbr\u003eDays=%{customdata[0]}\u003cbr\u003eAverage delay minutes=%{customdata[1]}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"Snowy","marker":{"color":"#2563eb","pattern":{"shape":""}},"name":"Snowy","orientation":"v","showlegend":true,"textposition":"outside","x":["Snowy"],"xaxis":"x","y":{"dtype":"i2","bdata":"1wA="},"yaxis":"y","type":"bar","texttemplate":"%{y} min"},{"customdata":{"dtype":"i2","bdata":"EACwAQ==","shape":"1, 2"},"hovertemplate":"Delay minutes on a typical day=%{y}\u003cbr\u003eDays=%{customdata[0]}\u003cbr\u003eAverage delay minutes=%{customdata[1]}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"Very cold","marker":{"color":"#2563eb","pattern":{"shape":""}},"name":"Very cold","orientation":"v","showlegend":true,"textposition":"outside","x":["Very cold"],"xaxis":"x","y":{"dtype":"i2","bdata":"3QA="},"yaxis":"y","type":"bar","texttemplate":"%{y} min"},{"customdata":{"dtype":"i2","bdata":"KADTAA==","shape":"1, 2"},"hovertemplate":"Delay minutes on a typical day=%{y}\u003cbr\u003eDays=%{customdata[0]}\u003cbr\u003eAverage delay minutes=%{customdata[1]}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"Heavy precipitation","marker":{"color":"#2563eb","pattern":{"shape":""}},"name":"Heavy precipitation","orientation":"v","showlegend":true,"textposition":"outside","x":["Heavy precipitation"],"xaxis":"x","y":{"dtype":"i2","bdata":"wQA="},"yaxis":"y","type":"bar","texttemplate":"%{y} min"}],                        {"template":{"data":{"histogram2dcontour":[{"type":"histogram2dcontour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"choropleth":[{"type":"choropleth","colorbar":{"outlinewidth":0,"ticks":""}}],"histogram2d":[{"type":"histogram2d","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"heatmap":[{"type":"heatmap","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"contourcarpet":[{"type":"contourcarpet","colorbar":{"outlinewidth":0,"ticks":""}}],"contour":[{"type":"contour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"surface":[{"type":"surface","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"mesh3d":[{"type":"mesh3d","colorbar":{"outlinewidth":0,"ticks":""}}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"parcoords":[{"type":"parcoords","line":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolargl":[{"type":"scatterpolargl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"scattergeo":[{"type":"scattergeo","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolar":[{"type":"scatterpolar","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"scattergl":[{"type":"scattergl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatter3d":[{"type":"scatter3d","line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermap":[{"type":"scattermap","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterternary":[{"type":"scatterternary","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattercarpet":[{"type":"scattercarpet","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"type":"carpet"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}],"barpolar":[{"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"pie":[{"automargin":true,"type":"pie"}]},"layout":{"autotypenumbers":"strict","colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"hovermode":"closest","hoverlabel":{"align":"left"},"paper_bgcolor":"white","plot_bgcolor":"#E5ECF6","polar":{"bgcolor":"#E5ECF6","angularaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"radialaxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"ternary":{"bgcolor":"#E5ECF6","aaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"baxis":{"gridcolor":"white","linecolor":"white","ticks":""},"caxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]]},"xaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"yaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"scene":{"xaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"yaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"zaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"geo":{"bgcolor":"white","landcolor":"#E5ECF6","subunitcolor":"white","showland":true,"showlakes":true,"lakecolor":"white"},"title":{"x":0.05}}},"xaxis":{"anchor":"y","domain":[0.0,1.0],"title":{"text":"Type of day"},"categoryorder":"array","categoryarray":["Normal","Snowy","Very cold","Heavy precipitation"]},"yaxis":{"anchor":"x","domain":[0.0,1.0],"title":{"text":"Delay minutes on a typical day"}},"legend":{"title":{"text":"Type of day"},"tracegroupgap":0},"title":{"text":"Every kind of bad weather brings more subway delay minutes than a normal day"},"barmode":"relative","showlegend":false,"bargap":0.45,"height":600},                        {"responsive": true}                    ).then(function(){
+                            
+var gd = document.getElementById('1c0d11fa-5e6b-452a-a2a5-67197af7f1bd');
+var x = new MutationObserver(function (mutations, observer) {{
+        var display = window.getComputedStyle(gd).display;
+        if (!display || display === 'none') {{
+            console.log([gd, 'removed!']);
+            Plotly.purge(gd);
+            observer.disconnect();
+        }}
+}});
+
+// Listen for the removal of the full notebook cells
+var notebookContainer = gd.closest('#notebook-container');
+if (notebookContainer) {{
+    x.observe(notebookContainer, {childList: true});
+}}
+
+// Listen for the clearing of the current output cell
+var outputEl = gd.closest('.output');
+if (outputEl) {{
+    x.observe(outputEl, {childList: true});
+}}
+
+                        })                };            </script> </div></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=7"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<p>Add up every delay across the whole subway on a normal day, and you get about 166 minutes, just under 3 hours. Bad weather pushes that higher: about 193 minutes when there's heavy precipitation, 215 when it snows, and 221 when it's very cold. Very cold days come out on top, but there were only 16 of them, so I wouldn't lean too hard on that one.</p>
+<p>Two days in January 2026 stand out. On Jan 25, 46 cm of snow fell and delays across the subway added up to about 45 hours. The next day was worse: barely any new snow (0.2 cm), −11 °C, and about 48 hours of delays (2,871 minutes). That's the worst day in the data, roughly 17 times a normal day. My chart files it under very cold, but it was really the day after the storm.</p>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=8"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="Is-it-worse-on-weekdays-than-on-weekends?">Is it worse on weekdays than on weekends?<a class="anchor-link" href="#Is-it-worse-on-weekdays-than-on-weekends?"></a></h2>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered celltag_hide-output" id="cell-id=9">
+</div>
+<div class="cell border-box-sizing code_cell rendered celltag_hide-output" id="cell-id=10">
+</div>
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=11">
+<div class="not-prose my-8">
+<div class="output_wrapper">
+<div class="output">
+<div class="output_area">
+<div class="output_html rendered_html output_subarea"><div style="height:600px; width:100%;"> <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script><script>if (window.MathJax && window.MathJax.Hub && window.MathJax.Hub.Config) {window.MathJax.Hub.Config({SVG: {font: "STIX-Web"}});}</script> <script>window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
+<script charset="utf-8" crossorigin="anonymous" integrity="sha256-O24V1F27f8pb0glCkelh3cVHLNiHAJ5gCaVtq2aNch8=" src="https://cdn.plot.ly/plotly-4.1.1.min.js"></script> <div class="plotly-graph-div" id="d742b988-2074-4850-9363-2b5c883e7bf1" style="height:100%; width:100%;"></div> <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("d742b988-2074-4850-9363-2b5c883e7bf1")) {                    Plotly.newPlot(                        "d742b988-2074-4850-9363-2b5c883e7bf1",                        [{"customdata":[[91,211],[91,205],[92,201],[91,208],[91,204],[91,161],[91,199]],"hovertemplate":"%{x}\u003cbr\u003eDays: %{customdata[0]}\u003cbr\u003eAverage delay minutes: %{customdata[1]}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":["#2563eb","#2563eb","#2563eb","#2563eb","#2563eb","#f59e0b","#f59e0b"]},"text":["169 min","174 min","174 min","197 min","184 min","159 min","134 min"],"textposition":"outside","x":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"y":[169,174,174,197,184,159,134],"type":"bar"}],                        {"template":{"data":{"histogram2dcontour":[{"type":"histogram2dcontour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"choropleth":[{"type":"choropleth","colorbar":{"outlinewidth":0,"ticks":""}}],"histogram2d":[{"type":"histogram2d","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"heatmap":[{"type":"heatmap","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"contourcarpet":[{"type":"contourcarpet","colorbar":{"outlinewidth":0,"ticks":""}}],"contour":[{"type":"contour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"surface":[{"type":"surface","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"mesh3d":[{"type":"mesh3d","colorbar":{"outlinewidth":0,"ticks":""}}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"parcoords":[{"type":"parcoords","line":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolargl":[{"type":"scatterpolargl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"scattergeo":[{"type":"scattergeo","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolar":[{"type":"scatterpolar","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"scattergl":[{"type":"scattergl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatter3d":[{"type":"scatter3d","line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermap":[{"type":"scattermap","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterternary":[{"type":"scatterternary","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattercarpet":[{"type":"scattercarpet","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"type":"carpet"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}],"barpolar":[{"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"pie":[{"automargin":true,"type":"pie"}]},"layout":{"autotypenumbers":"strict","colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"hovermode":"closest","hoverlabel":{"align":"left"},"paper_bgcolor":"white","plot_bgcolor":"#E5ECF6","polar":{"bgcolor":"#E5ECF6","angularaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"radialaxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"ternary":{"bgcolor":"#E5ECF6","aaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"baxis":{"gridcolor":"white","linecolor":"white","ticks":""},"caxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]]},"xaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"yaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"scene":{"xaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"yaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"zaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"geo":{"bgcolor":"white","landcolor":"#E5ECF6","subunitcolor":"white","showland":true,"showlakes":true,"lakecolor":"white"},"title":{"x":0.05}}},"margin":{"t":140},"title":{"text":"Weekdays bring more subway delays than weekends"},"xaxis":{"title":{"text":"Day of the week"}},"yaxis":{"title":{"text":"Delay minutes on a typical day"}},"showlegend":false,"bargap":0.45,"height":600,"updatemenus":[{"active":0,"buttons":[{"args":[{"y":[[169,174,174,197,184,159,134]],"text":[["169 min","174 min","174 min","197 min","184 min","159 min","134 min"]],"customdata":[[[91,211],[91,205],[92,201],[91,208],[91,204],[91,161],[91,199]]],"hovertemplate":["%{x}\u003cbr\u003eDays: %{customdata[0]}\u003cbr\u003eAverage delay minutes: %{customdata[1]}\u003cextra\u003e\u003c\u002fextra\u003e"]},{"yaxis.title.text":"Delay minutes on a typical day"}],"label":"Delay minutes","method":"update"},{"args":[{"y":[[27,27,27,28,28,22,19]],"text":[["27 delays","27 delays","27 delays","28 delays","28 delays","22 delays","19 delays"]],"customdata":[[[91,27],[91,28],[92,28],[91,29],[91,28],[91,22],[91,19]]],"hovertemplate":["%{x}\u003cbr\u003eDays: %{customdata[0]}\u003cbr\u003eAverage number of delays: %{customdata[1]}\u003cextra\u003e\u003c\u002fextra\u003e"]},{"yaxis.title.text":"Delays on a typical day"}],"label":"Number of delays","method":"update"}],"x":0,"xanchor":"left","y":1.03,"yanchor":"bottom"}]},                        {"responsive": true}                    ).then(function(){
+                            
+var gd = document.getElementById('d742b988-2074-4850-9363-2b5c883e7bf1');
+var x = new MutationObserver(function (mutations, observer) {{
+        var display = window.getComputedStyle(gd).display;
+        if (!display || display === 'none') {{
+            console.log([gd, 'removed!']);
+            Plotly.purge(gd);
+            observer.disconnect();
+        }}
+}});
+
+// Listen for the removal of the full notebook cells
+var notebookContainer = gd.closest('#notebook-container');
+if (notebookContainer) {{
+    x.observe(notebookContainer, {childList: true});
+}}
+
+// Listen for the clearing of the current output cell
+var outputEl = gd.closest('.output');
+if (outputEl) {{
+    x.observe(outputEl, {childList: true});
+}}
+
+                        })                };            </script> </div></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=12"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<p>My guess going in was that weekends would be the worst, because that's when the TTC shuts parts of the subway for construction.</p>
+<p>It went the other way. On a typical weekday, delays across the whole subway add up to 169 to 197 minutes, from 27 or 28 delays, with the peak on Thursday. Saturday comes in at 159 minutes from 22 delays, and Sunday with the lowest at 134 minutes from 19 delays. (Holidays count as whatever weekday they landed on.)</p>
+<p>That doesn't mean weekends are easy on riders. When a stretch of the subway closes for construction, no trains run there, riders take a shuttle bus, and nothing gets logged as a delay. So a weekend shutdown just doesn't show up in this data.</p>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=13"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="Is-it-worse-at-rush-hour?">Is it worse at rush hour?<a class="anchor-link" href="#Is-it-worse-at-rush-hour?"></a></h2>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered celltag_hide-output" id="cell-id=14">
+</div>
+<div class="cell border-box-sizing code_cell rendered celltag_hide-output" id="cell-id=15">
+</div>
+<div class="cell border-box-sizing code_cell rendered celltag_hide-output" id="cell-id=16">
+</div>
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=17">
+<div class="not-prose my-8">
+<div class="output_wrapper">
+<div class="output">
+<div class="output_area">
+<div class="output_html rendered_html output_subarea"><div style="height:600px; width:100%;"> <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script><script>if (window.MathJax && window.MathJax.Hub && window.MathJax.Hub.Config) {window.MathJax.Hub.Config({SVG: {font: "STIX-Web"}});}</script> <script>window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
+<script charset="utf-8" crossorigin="anonymous" integrity="sha256-O24V1F27f8pb0glCkelh3cVHLNiHAJ5gCaVtq2aNch8=" src="https://cdn.plot.ly/plotly-4.1.1.min.js"></script> <div class="plotly-graph-div" id="37a89f08-3e96-4d94-8ac8-8a1632788170" style="height:100%; width:100%;"></div> <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("37a89f08-3e96-4d94-8ac8-8a1632788170")) {                    Plotly.newPlot(                        "37a89f08-3e96-4d94-8ac8-8a1632788170",                        [{"customdata":[[344,"No"],[341,"No"],[48,"No"],[4,"No"],[7,"No"],[587,"No"],[886,"Yes"],[682,"Yes"],[750,"Yes"],[542,"No"],[476,"No"],[485,"No"],[497,"No"],[540,"No"],[633,"No"],[706,"Yes"],[802,"Yes"],[863,"Yes"],[656,"Yes"],[490,"No"],[541,"No"],[543,"No"],[549,"No"],[469,"No"]],"hovertemplate":"%{x}\u003cbr\u003eDelays over all 439 weekdays: %{customdata[0]}\u003cbr\u003eRush hour: %{customdata[1]}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":["#9ca3af","#9ca3af","#9ca3af","#9ca3af","#9ca3af","#9ca3af","#f59e0b","#f59e0b","#f59e0b","#9ca3af","#9ca3af","#9ca3af","#9ca3af","#9ca3af","#9ca3af","#f59e0b","#f59e0b","#f59e0b","#f59e0b","#9ca3af","#9ca3af","#9ca3af","#9ca3af","#9ca3af"]},"text":["0.8","0.8","0.1","0.0","0.0","1.3","2.0","1.6","1.7","1.2","1.1","1.1","1.1","1.2","1.4","1.6","1.8","2.0","1.5","1.1","1.2","1.2","1.3","1.1"],"textposition":"outside","x":["12 am","1 am","2 am","3 am","4 am","5 am","6 am","7 am","8 am","9 am","10 am","11 am","12 pm","1 pm","2 pm","3 pm","4 pm","5 pm","6 pm","7 pm","8 pm","9 pm","10 pm","11 pm"],"y":[0.8,0.8,0.1,0.0,0.0,1.3,2.0,1.6,1.7,1.2,1.1,1.1,1.1,1.2,1.4,1.6,1.8,2.0,1.5,1.1,1.2,1.2,1.3,1.1],"type":"bar"}],                        {"template":{"data":{"histogram2dcontour":[{"type":"histogram2dcontour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"choropleth":[{"type":"choropleth","colorbar":{"outlinewidth":0,"ticks":""}}],"histogram2d":[{"type":"histogram2d","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"heatmap":[{"type":"heatmap","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"contourcarpet":[{"type":"contourcarpet","colorbar":{"outlinewidth":0,"ticks":""}}],"contour":[{"type":"contour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"surface":[{"type":"surface","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"mesh3d":[{"type":"mesh3d","colorbar":{"outlinewidth":0,"ticks":""}}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"parcoords":[{"type":"parcoords","line":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolargl":[{"type":"scatterpolargl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"scattergeo":[{"type":"scattergeo","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolar":[{"type":"scatterpolar","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"scattergl":[{"type":"scattergl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatter3d":[{"type":"scatter3d","line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermap":[{"type":"scattermap","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterternary":[{"type":"scatterternary","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattercarpet":[{"type":"scattercarpet","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"type":"carpet"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}],"barpolar":[{"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"pie":[{"automargin":true,"type":"pie"}]},"layout":{"autotypenumbers":"strict","colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"hovermode":"closest","hoverlabel":{"align":"left"},"paper_bgcolor":"white","plot_bgcolor":"#E5ECF6","polar":{"bgcolor":"#E5ECF6","angularaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"radialaxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"ternary":{"bgcolor":"#E5ECF6","aaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"baxis":{"gridcolor":"white","linecolor":"white","ticks":""},"caxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]]},"xaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"yaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"scene":{"xaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"yaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"zaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"geo":{"bgcolor":"white","landcolor":"#E5ECF6","subunitcolor":"white","showland":true,"showlakes":true,"lakecolor":"white"},"title":{"x":0.05}}},"xaxis":{"title":{"text":"Hour of the day (weekdays, holidays excluded)"},"categoryorder":"array","categoryarray":["12 am","1 am","2 am","3 am","4 am","5 am","6 am","7 am","8 am","9 am","10 am","11 am","12 pm","1 pm","2 pm","3 pm","4 pm","5 pm","6 pm","7 pm","8 pm","9 pm","10 pm","11 pm"]},"margin":{"t":140},"title":{"text":"Subway delays climb during morning and afternoon weekday rush"},"yaxis":{"title":{"text":"Delays per weekday"}},"showlegend":false,"bargap":0.45,"height":600,"updatemenus":[{"active":0,"buttons":[{"args":[{"y":[[0.8,0.8,0.1,0.0,0.0,1.3,2.0,1.6,1.7,1.2,1.1,1.1,1.1,1.2,1.4,1.6,1.8,2.0,1.5,1.1,1.2,1.2,1.3,1.1]],"text":[["0.8","0.8","0.1","0.0","0.0","1.3","2.0","1.6","1.7","1.2","1.1","1.1","1.1","1.2","1.4","1.6","1.8","2.0","1.5","1.1","1.2","1.2","1.3","1.1"]],"customdata":[[[344,"No"],[341,"No"],[48,"No"],[4,"No"],[7,"No"],[587,"No"],[886,"Yes"],[682,"Yes"],[750,"Yes"],[542,"No"],[476,"No"],[485,"No"],[497,"No"],[540,"No"],[633,"No"],[706,"Yes"],[802,"Yes"],[863,"Yes"],[656,"Yes"],[490,"No"],[541,"No"],[543,"No"],[549,"No"],[469,"No"]]],"hovertemplate":["%{x}\u003cbr\u003eDelays over all 439 weekdays: %{customdata[0]}\u003cbr\u003eRush hour: %{customdata[1]}\u003cextra\u003e\u003c\u002fextra\u003e"]},{"yaxis.title.text":"Delays per weekday"}],"label":"Number of delays","method":"update"},{"args":[{"y":[[6.3,6.5,1.2,0.1,1.3,17.4,14.7,8.3,10.0,9.4,8.0,7.4,8.6,8.2,9.7,10.5,11.7,13.3,11.4,8.5,9.7,8.7,9.6,8.6]],"text":[["6.3","6.5","1.2","0.1","1.3","17.4","14.7","8.3","10.0","9.4","8.0","7.4","8.6","8.2","9.7","10.5","11.7","13.3","11.4","8.5","9.7","8.7","9.6","8.6"]],"customdata":[[[2783,"No"],[2837,"No"],[506,"No"],[28,"No"],[564,"No"],[7633,"No"],[6475,"Yes"],[3650,"Yes"],[4395,"Yes"],[4113,"No"],[3521,"No"],[3239,"No"],[3754,"No"],[3582,"No"],[4272,"No"],[4589,"Yes"],[5140,"Yes"],[5828,"Yes"],[4988,"Yes"],[3711,"No"],[4267,"No"],[3822,"No"],[4213,"No"],[3754,"No"]]],"hovertemplate":["%{x}\u003cbr\u003eDelay minutes over all 439 weekdays: %{customdata[0]}\u003cbr\u003eRush hour: %{customdata[1]}\u003cextra\u003e\u003c\u002fextra\u003e"]},{"yaxis.title.text":"Delay minutes per weekday"}],"label":"Delay minutes","method":"update"}],"x":0,"xanchor":"left","y":1.03,"yanchor":"bottom"}]},                        {"responsive": true}                    ).then(function(){
+                            
+var gd = document.getElementById('37a89f08-3e96-4d94-8ac8-8a1632788170');
+var x = new MutationObserver(function (mutations, observer) {{
+        var display = window.getComputedStyle(gd).display;
+        if (!display || display === 'none') {{
+            console.log([gd, 'removed!']);
+            Plotly.purge(gd);
+            observer.disconnect();
+        }}
+}});
+
+// Listen for the removal of the full notebook cells
+var notebookContainer = gd.closest('#notebook-container');
+if (notebookContainer) {{
+    x.observe(notebookContainer, {childList: true});
+}}
+
+// Listen for the clearing of the current output cell
+var outputEl = gd.closest('.output');
+if (outputEl) {{
+    x.observe(outputEl, {childList: true});
+}}
+
+                        })                };            </script> </div></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=18"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<p>Rush hours follow the TTC's weekday peak periods from its Service Summary: morning 6 to 9 a.m., afternoon 3 to 7 p.m. Holidays with TTC holiday service are left out.</p>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=19"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<p>I expected delays to build toward 9 a.m. They don't. On a typical weekday, the morning rush peaks right at the start, with about 2 delays across the subway in the 6 a.m. hour, easing to 1.2 by 9 a.m. The afternoon works the other way, climbing from 3 p.m. to 2 delays at 5 p.m., a tie with 6 a.m., before dropping off by 7 p.m. Delays rise in both rush windows, but not evenly, with the peak at the front of the morning and near the end of the afternoon.</p>
+<p>The 5 a.m. hour looks different in minutes. It has only 1.3 delays, but they add up to 17.4 minutes, the most of any hour, so each one runs about 13 minutes, nearly twice as long as a delay at 6 a.m. The subway shuts down overnight, which is why 2 to 4 a.m. are close to zero.</p>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=20"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h3 id="Why-would-there-be-long-delays-before-riders-are-on-board?">Why would there be long delays before riders are on board?<a class="anchor-link" href="#Why-would-there-be-long-delays-before-riders-are-on-board?"></a></h3>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=21">
+<div class="">
+<div class="output_wrapper">
+<div class="output">
+<div class="output_area">
+<div class="output_html rendered_html output_subarea output_execute_result"><style type="text/css">
+</style>
+<table id="T_0dc75">
+<thead>
+<tr>
+<th class="col_heading level0 col0" id="T_0dc75_level0_col0">Cause</th>
+<th class="col_heading level0 col1" id="T_0dc75_level0_col1">Share of 5 a.m. delay minutes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="data row0 col0" id="T_0dc75_row0_col0">Problems in a track work zone</td>
+<td class="data row0 col1" id="T_0dc75_row0_col1">17%</td>
+</tr>
+<tr>
+<td class="data row1 col0" id="T_0dc75_row1_col0">Work vehicles on the track</td>
+<td class="data row1 col1" id="T_0dc75_row1_col1">17%</td>
+</tr>
+<tr>
+<td class="data row2 col0" id="T_0dc75_row2_col0">Ice and snow</td>
+<td class="data row2 col1" id="T_0dc75_row2_col1">11%</td>
+</tr>
+<tr>
+<td class="data row3 col0" id="T_0dc75_row3_col0">Weather</td>
+<td class="data row3 col1" id="T_0dc75_row3_col1">10%</td>
+</tr>
+<tr>
+<td class="data row4 col0" id="T_0dc75_row4_col0">All other causes</td>
+<td class="data row4 col1" id="T_0dc75_row4_col1">45%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=22"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<p>To see why 5 a.m. delays run the longest, I looked at the cause the TTC logged for each one. About a third of those minutes come from work on the track: problems in a work zone (17%) or with a work vehicle (17%). About a fifth come from ice, snow and weather (21%). My read is that this is the subway getting started after a night of track work, sometimes in bad weather. Nearly half of the minutes are spread across many smaller causes.</p>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=23"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="Which-line-feels-it-most?">Which line feels it most?<a class="anchor-link" href="#Which-line-feels-it-most?"></a></h2>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered celltag_hide-output" id="cell-id=24">
+</div>
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=25">
+<div class="not-prose my-8">
+<div class="output_wrapper">
+<div class="output">
+<div class="output_area">
+<div class="output_html rendered_html output_subarea"><div style="height:600px; width:100%;"> <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script><script>if (window.MathJax && window.MathJax.Hub && window.MathJax.Hub.Config) {window.MathJax.Hub.Config({SVG: {font: "STIX-Web"}});}</script> <script>window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
+<script charset="utf-8" crossorigin="anonymous" integrity="sha256-O24V1F27f8pb0glCkelh3cVHLNiHAJ5gCaVtq2aNch8=" src="https://cdn.plot.ly/plotly-4.1.1.min.js"></script> <div class="plotly-graph-div" id="efd1e427-52f3-41f7-9526-354028dc0be1" style="height:100%; width:100%;"></div> <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("efd1e427-52f3-41f7-9526-354028dc0be1")) {                    Plotly.newPlot(                        "efd1e427-52f3-41f7-9526-354028dc0be1",                        [{"customdata":[[9038.0,67928.0,38.0,5.0],[6854.0,53532.0,31.0,4.0],[656.0,5115.0,5.0,5.0]],"hovertemplate":"%{x}\u003cbr\u003eTotal delays: %{customdata[0]:,}\u003cbr\u003eTotal delay minutes: %{customdata[1]:,}\u003cbr\u003eStations: %{customdata[2]}\u003cbr\u003eTypical delay: %{customdata[3]} min\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":["#F8C300","#00923F","#A21A68"]},"text":["14.2","10.7","1.0"],"textposition":"outside","x":["Line 1 Yonge-University","Line 2 Bloor-Danforth","Line 4 Sheppard"],"y":[14.2,10.7,1.0],"type":"bar"}],                        {"template":{"data":{"histogram2dcontour":[{"type":"histogram2dcontour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"choropleth":[{"type":"choropleth","colorbar":{"outlinewidth":0,"ticks":""}}],"histogram2d":[{"type":"histogram2d","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"heatmap":[{"type":"heatmap","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"contourcarpet":[{"type":"contourcarpet","colorbar":{"outlinewidth":0,"ticks":""}}],"contour":[{"type":"contour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"surface":[{"type":"surface","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"mesh3d":[{"type":"mesh3d","colorbar":{"outlinewidth":0,"ticks":""}}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"parcoords":[{"type":"parcoords","line":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolargl":[{"type":"scatterpolargl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"scattergeo":[{"type":"scattergeo","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolar":[{"type":"scatterpolar","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"scattergl":[{"type":"scattergl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatter3d":[{"type":"scatter3d","line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermap":[{"type":"scattermap","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterternary":[{"type":"scatterternary","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattercarpet":[{"type":"scattercarpet","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"type":"carpet"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}],"barpolar":[{"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"pie":[{"automargin":true,"type":"pie"}]},"layout":{"autotypenumbers":"strict","colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"hovermode":"closest","hoverlabel":{"align":"left"},"paper_bgcolor":"white","plot_bgcolor":"#E5ECF6","polar":{"bgcolor":"#E5ECF6","angularaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"radialaxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"ternary":{"bgcolor":"#E5ECF6","aaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"baxis":{"gridcolor":"white","linecolor":"white","ticks":""},"caxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]]},"xaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"yaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"scene":{"xaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"yaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"zaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"geo":{"bgcolor":"white","landcolor":"#E5ECF6","subunitcolor":"white","showland":true,"showlakes":true,"lakecolor":"white"},"title":{"x":0.05}}},"margin":{"t":140},"title":{"text":"Line 1 has the most delays mostly because it has the most stations"},"xaxis":{"title":{"text":"Subway line"}},"yaxis":{"title":{"text":"Delays per day"}},"showlegend":false,"bargap":0.45,"height":600,"updatemenus":[{"active":0,"buttons":[{"args":[{"y":[[14.2,10.7,1.0]],"text":[["14.2","10.7","1.0"]]},{"yaxis.title.text":"Delays per day"}],"label":"Delays per day","method":"update"},{"args":[{"y":[[136,126,75]],"text":[["136","126","75"]]},{"yaxis.title.text":"Delays per station, per year"}],"label":"Delays per station, per year","method":"update"}],"x":0,"xanchor":"left","y":1.03,"yanchor":"bottom"}]},                        {"responsive": true}                    ).then(function(){
+                            
+var gd = document.getElementById('efd1e427-52f3-41f7-9526-354028dc0be1');
+var x = new MutationObserver(function (mutations, observer) {{
+        var display = window.getComputedStyle(gd).display;
+        if (!display || display === 'none') {{
+            console.log([gd, 'removed!']);
+            Plotly.purge(gd);
+            observer.disconnect();
+        }}
+}});
+
+// Listen for the removal of the full notebook cells
+var notebookContainer = gd.closest('#notebook-container');
+if (notebookContainer) {{
+    x.observe(notebookContainer, {childList: true});
+}}
+
+// Listen for the clearing of the current output cell
+var outputEl = gd.closest('.output');
+if (outputEl) {{
+    x.observe(outputEl, {childList: true});
+}}
+
+                        })                };            </script> </div></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=26"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<p>Station counts: Line 1 Yonge-University 38, Line 2 Bloor-Danforth 31, Line 4 Sheppard 5. "Per station" divides each line's delays by its number of stations, so a line isn't counted as worse just because it has more stations.</p>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=27"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<p>I expected Line 1's lead to shrink once I counted per station, and it does. Line 1 has the most delays, about 14.2 a day, a third more than Line 2's 10.7. It also has the most stations, 38 to Line 2's 31. Per station, per year, the gap nearly closes: 136 delays on Line 1 and 126 on Line 2, only about 8% more. So "Line 1 is the worst line" mostly means "Line 1 is the biggest line."</p>
+<p>I also expected Line 4 to look worse once I divided by its 5 stations. It went the other way. At 75 delays per station, per year, it's the lowest of the three, a little over half of Line 1's. That's likely because it runs fewer trains, shorter four-car trains, and carries fewer riders, but the data doesn't show why.</p>
+<p>I compared by stations rather than kilometres because every delay in the data is logged at a station. The 6 delays with no subway line listed are left out.</p>
+</div>
+</div>
+</div></main>
+</body>
+</html>

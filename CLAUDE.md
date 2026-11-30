@@ -79,6 +79,7 @@ Three roles:
 - Install packages with `uv add <package>` in the terminal, never `pip` or `!pip` in a notebook.
 - No scratch or check cells in committed notebooks. Experiments go in `notebooks/scratch.ipynb`, which is git-ignored.
 - Evidence cells whose output appears on the site are fine, but their output must be in rider language (no codes or column names).
+- Check cells keep their output in the notebook but are tagged `hide-output` so the site build drops that output.
 - Keep the cleaning decisions above. If the data suggests one is wrong, say so and ask. Don't change it silently.
 - A table's variable name says what it is (`toronto_city`, `pearson`, `daily_delays`, `daily_weather`), with no `_v2` or `_from_function` suffixes.
 - Before saying a step is done, Restart and Run All from the top.
