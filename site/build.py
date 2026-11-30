@@ -2,6 +2,7 @@
 
 Usage:
     uv run python site/build.py          # build the pages in BUILD_NOW
+    uv run python site/build.py 03_model # build just the named page(s)
     uv run python site/build.py --all    # build every page whose notebook exists
 """
 
@@ -56,11 +57,18 @@ def build_page(notebook_name: str, html_name: str) -> None:
 def main() -> None:
     """Pick which pages to build, skip notebooks that don't exist yet, and build the rest."""
     parser = argparse.ArgumentParser(description="Build the site's HTML pages into docs/.")
+    parser.add_argument("pages", nargs="*", help="notebook names to build, e.g. 03_model (default: BUILD_NOW)")
     parser.add_argument("--all", action="store_true", help="build every page, not just BUILD_NOW")
     args = parser.parse_args()
 
+    # Stop early with a clear message if a page name isn't in PAGES
+    unknown = [name for name in args.pages if name not in PAGES]
+    if unknown:
+        parser.error(f"unknown page(s) {unknown}; choose from {list(PAGES)}")
+
     DOCS.mkdir(exist_ok=True)
-    wanted = PAGES if args.all else {name: PAGES[name] for name in BUILD_NOW}
+    chosen = list(PAGES) if args.all else (args.pages or BUILD_NOW)
+    wanted = {name: PAGES[name] for name in chosen}
     for notebook_name, html_name in wanted.items():
         if not (NOTEBOOKS / f"{notebook_name}.ipynb").exists():
             print(f"Skipped {notebook_name}.ipynb (not written yet)")
