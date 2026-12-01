@@ -26,6 +26,8 @@ LINE_COLOURS = {
 ttc_template = go.layout.Template(pio.templates["plotly"])
 ttc_template.layout.paper_bgcolor = "white"
 ttc_template.layout.plot_bgcolor = "white"
+# Same typeface and text colour as the web page, so chart titles and axes match it
+ttc_template.layout.font = dict(family="Archivo, Arial, sans-serif", color=INK)
 for axis in (ttc_template.layout.xaxis, ttc_template.layout.yaxis):
     axis.gridcolor = BORDER
     axis.zerolinecolor = BORDER

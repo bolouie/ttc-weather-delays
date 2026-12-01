@@ -7,9 +7,11 @@ Usage:
 """
 
 import argparse
-import subprocess
-import sys
 from pathlib import Path
+
+import nbformat
+from nbconvert import HTMLExporter
+from nbconvert.preprocessors import ExecutePreprocessor, TagRemovePreprocessor
 
 # Folders, found from this file so the script works from any directory
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
@@ -17,40 +19,72 @@ NOTEBOOKS = PROJECT_ROOT / "notebooks"
 TEMPLATES = PROJECT_ROOT / "site" / "templates"
 DOCS = PROJECT_ROOT / "docs"
 
-# Every page of the site, in reading order: notebook name -> HTML file name
+# The site's name, shown in the header and after each page heading in the browser tab
+SITE_NAME = "Weather and TTC Subway Delays"
+
+# Every page of the site, in reading order: notebook name -> HTML file and nav label
+# (the one list of pages: the nav and the Continue links are made from it)
 PAGES = {
-    "00_home": "index.html",
-    "01_data": "data.html",
-    "02_explore": "explore.html",
-    "03_model": "model.html",
+    "00_home": {"html": "index.html", "label": "Home"},
+    "01_data": {"html": "data.html", "label": "Data"},
+    "02_explore": {"html": "explore.html", "label": "Explore"},
+    "03_model": {"html": "predict.html", "label": "Predict"},
 }
 
 # The pages built by default while the site is being set up
 BUILD_NOW = ["02_explore"]
 
 
-def build_page(notebook_name: str, html_name: str) -> None:
+def site_info(notebook_name: str) -> dict:
+    """The nav list, the current page and the Continue link for one page, all worked out from PAGES."""
+    names = list(PAGES)
+    position = names.index(notebook_name)
+    if position + 1 < len(names):
+        next_page = PAGES[names[position + 1]]
+        continue_link = {"href": next_page["html"], "text": f"Continue to {next_page['label']} →"}
+    else:
+        # The last page sends the reader back to the home page
+        continue_link = {"href": PAGES[names[0]]["html"], "text": "Back to the start →"}
+    return {
+        "site_name": SITE_NAME,
+        "is_home": position == 0,  # the home page's tab shows just its question
+        "pages": list(PAGES.values()),
+        "current": PAGES[notebook_name]["html"],
+        "continue_link": continue_link,
+    }
+
+
+def build_page(notebook_name: str) -> None:
     """Run one notebook from the top with code hidden and save it with the ttc template."""
-    command = [
-        sys.executable, "-m", "jupyter", "nbconvert",
-        "--to", "html",
-        "--execute",
-        "--no-input",
-        "--template", "ttc",
-        f"--TemplateExporter.extra_template_basedirs={TEMPLATES}",
-        "--ExecutePreprocessor.kernel_name=python3",
+    notebook = nbformat.read(NOTEBOOKS / f"{notebook_name}.ipynb", as_version=4)
+
+    # Run every cell fresh, from notebooks/ so each notebook's project_root = Path.cwd().parent still works
+    ExecutePreprocessor(kernel_name="python3", timeout=None).preprocess(
+        notebook, {"metadata": {"path": str(NOTEBOOKS)}}
+    )
+
+    exporter = HTMLExporter(
+        template_name="ttc",
+        extra_template_basedirs=[str(TEMPLATES)],
+        # Hide the code and the In/Out prompts (what --no-input does on the command line)
+        exclude_input=True,
+        exclude_input_prompt=True,
+        exclude_output_prompt=True,
         # No ¶ link after headings (headings keep their ids for linking)
-        "--HTMLExporter.anchor_link_text=",
-        # Drop the output of check cells tagged "hide-output"; added as an extra step so it runs after execution
-        "--TagRemovePreprocessor.remove_all_outputs_tags=hide-output",
-        "--HTMLExporter.preprocessors=nbconvert.preprocessors.TagRemovePreprocessor",
-        "--output-dir", str(DOCS),
-        "--output", html_name,
-        f"{notebook_name}.ipynb",
-    ]
-    # Run from notebooks/ so each notebook's project_root = Path.cwd().parent still works
-    subprocess.run(command, cwd=NOTEBOOKS, check=True)
-    page = DOCS / html_name
+        anchor_link_text="",
+    )
+    # Drop the output of check cells tagged "hide-output"; it runs after execution, so the cells still run
+    exporter.register_preprocessor(
+        TagRemovePreprocessor(remove_all_outputs_tags={"hide-output"}), enabled=True
+    )
+
+    # "site" is how the template gets the page list, the current page and the Continue link
+    html, _ = exporter.from_notebook_node(
+        notebook,
+        resources={"metadata": {"name": notebook_name}, "site": site_info(notebook_name)},
+    )
+    page = DOCS / PAGES[notebook_name]["html"]
+    page.write_text(html, encoding="utf-8")
     print(f"Built {page.relative_to(PROJECT_ROOT)} ({page.stat().st_size / 1024:,.0f} KB)")
 
 
@@ -68,12 +102,11 @@ def main() -> None:
 
     DOCS.mkdir(exist_ok=True)
     chosen = list(PAGES) if args.all else (args.pages or BUILD_NOW)
-    wanted = {name: PAGES[name] for name in chosen}
-    for notebook_name, html_name in wanted.items():
+    for notebook_name in chosen:
         if not (NOTEBOOKS / f"{notebook_name}.ipynb").exists():
             print(f"Skipped {notebook_name}.ipynb (not written yet)")
             continue
-        build_page(notebook_name, html_name)
+        build_page(notebook_name)
 
 
 if __name__ == "__main__":
