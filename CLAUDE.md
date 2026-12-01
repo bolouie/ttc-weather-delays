@@ -17,7 +17,7 @@ Each page of the site is a Jupyter notebook rendered to HTML with the code hidde
 | `00_home.ipynb` | index.html | The question, why it matters to riders, the headline answer |
 | `01_data.ipynb` | data.html | Where the data comes from, how it was cleaned, and the one daily table everything else uses |
 | `02_explore.ipynb` | explore.html | One interactive chart per rider question, each with a plain-language takeaway |
-| `03_model.ipynb` | model.html | Two regressions (daily delay minutes, daily delay count) in plain words, a conclusion and one limitation |
+| `03_model.ipynb` | predict.html | Two regressions (daily delay minutes, daily delay count) in plain words, a conclusion and one limitation |
 
 **Every section follows the same rhythm:**
 
@@ -79,6 +79,7 @@ Three roles:
 - Install packages with `uv add <package>` in the terminal, never `pip` or `!pip` in a notebook.
 - No scratch or check cells in committed notebooks. Experiments go in `notebooks/scratch.ipynb`, which is git-ignored.
 - Evidence cells whose output appears on the site are fine, but their output must be in rider language (no codes or column names).
+- Check cells keep their output in the notebook but are tagged `hide-output` so the site build drops that output.
 - Keep the cleaning decisions above. If the data suggests one is wrong, say so and ask. Don't change it silently.
 - A table's variable name says what it is (`toronto_city`, `pearson`, `daily_delays`, `daily_weather`), with no `_v2` or `_from_function` suffixes.
 - Before saying a step is done, Restart and Run All from the top.
@@ -88,4 +89,4 @@ Three roles:
 - **Environment:** uv (`uv sync`, `uv add`). Python 3.12+, pandas 3 (text columns show as `str`).
 - **Git:** a branch per feature (`analysis/...` for notebooks, `site/...` for the site build), with a pull request on GitHub for each. Commit prefixes: feat, fix, refactor, style, chore, docs, data. nbstripout strips outputs on commit.
 - **Charts:** Plotly for the site (interactive), matplotlib or seaborn for quick checks. Every chart has a title that states the finding, labelled axes with units, and a takeaway under it.
-- **Site build (later):** `jupyter nbconvert --to html --execute --no-input` with a custom Jinja template. Tailwind and Font Awesome come from a CDN only, because each HTML page must be self-contained.
+- **Site build:** `uv run python site/build.py --all` runs each notebook fresh and exports it with nbconvert's Python API (code hidden, like `--no-input`) through the custom `ttc` Jinja template. `PAGES` in `site/build.py` is the one list of pages; the nav and the Continue links are made from it and passed to the template as `resources["site"]`. Tailwind, Google Fonts (Archivo) and Font Awesome come from a CDN only, because each HTML page must be self-contained.

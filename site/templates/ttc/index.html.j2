@@ -1,0 +1,197 @@
+{#- The site's page template: nbconvert's "basic" cells inside the site frame (header, nav, stripe, Continue link, footer) -#}
+{%- extends 'basic/index.html.j2' -%}
+
+{#- Page title: the notebook's first "# " heading, or the notebook's file name if it has none -#}
+{%- macro page_title() -%}
+  {%- set found = namespace(title=resources['metadata']['name']) -%}
+  {%- set done = namespace(value=false) -%}
+  {%- for cell in nb.cells if cell.cell_type == 'markdown' and not done.value -%}
+    {%- for line in cell.source.splitlines() if line.startswith('# ') and not done.value -%}
+      {%- set found.title = line[2:].strip() -%}
+      {%- set done.value = true -%}
+    {%- endfor -%}
+  {%- endfor -%}
+  {{- found.title | escape_html_keep_quotes -}}
+{%- endmacro -%}
+
+{%- block header -%}
+{%- set site = resources.get('site', {}) -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+{#- Tab title: the page heading, then the site name (the home page shows just its question) -#}
+<title>{{ page_title() }}{% if site and not site['is_home'] %} · {{ site['site_name'] }}{% endif %}</title>
+{#- Archivo, the site's typeface, from Google Fonts -#}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap">
+{#- Tailwind v3 Play CDN: the CDN build that can load the typography plugin -#}
+<script src="https://cdn.tailwindcss.com/3.4.17?plugins=typography"></script>
+{#- Make Archivo Tailwind's sans font, so every text style (prose included) uses it -#}
+<script>
+tailwind.config = {
+  theme: { extend: { fontFamily: { sans: ["Archivo", "Arial", "sans-serif"] } } },
+};
+</script>
+{#- Plotly.js, pinned to the version bundled with our installed plotly -#}
+<script src="https://cdn.plot.ly/plotly-4.1.1.min.js" charset="utf-8"></script>
+{#- The site's colours as CSS variables; same values as src/ttc_weather_delays/palette.py (keep the two in step) -#}
+<style>
+:root {
+  --ink: #161616;
+  --red: #DA251D;
+  --grey: #6D6E71;
+  --yellow: #F8C300;
+  --orange: #D9772F;
+  --blue: #0082C9;
+  --line-2: #00923F;
+  --line-4: #A21A68;
+  --highlight-row: #FEF3C7;
+  --muted-text: #4B5563;
+  --border: #E5E7EB;
+}
+
+/* Page text and headings in ink */
+body { color: var(--ink); background: white; }
+.prose {
+  --tw-prose-body: var(--ink);
+  --tw-prose-headings: var(--ink);
+  --tw-prose-bold: var(--ink);
+  --tw-prose-links: var(--ink);
+  --tw-prose-counters: var(--ink);
+  --tw-prose-bullets: var(--ink);
+  --tw-prose-th-borders: var(--border);
+  --tw-prose-td-borders: var(--border);
+  --tw-prose-hr: var(--border);
+}
+
+/* Header: dark bar with the site name and nav */
+.site-header { background: var(--ink); }
+.site-name { color: white; font-weight: 700; text-decoration: none; }
+.site-nav a { color: #D1D5DB; text-decoration: none; }
+.site-nav a:hover { color: white; }
+.site-nav a[aria-current="page"] { color: white; font-weight: 700; }
+.site-nav .separator { color: #D1D5DB; }
+
+/* The stripe under the header: Line 1 yellow, Line 4 purple, Line 2 green */
+.stripe { height: 5px; }
+.stripe-yellow { background: var(--yellow); }
+.stripe-purple { background: var(--line-4); }
+.stripe-green { background: var(--line-2); }
+
+/* Text at a comfortable reading width; charts and stat tiles use the whole column */
+.text_cell_render { max-width: 70ch; }
+.text_cell_render p, .text_cell_render li { line-height: 1.65; }
+/* Tables use smaller text, so the 70ch cap goes on their wrapper (body-size text) to line up with the paragraphs */
+.output_html:has(> table) { max-width: 70ch; }
+
+/* Printed text wraps instead of scrolling sideways */
+pre { white-space: pre-wrap; overflow-wrap: anywhere; overflow-x: hidden; }
+
+/* The one yellow underline shared by the current nav item and the Continue link, so the two can't drift apart */
+a.yellow-underline {
+  text-decoration: underline;
+  text-decoration-color: var(--yellow);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
+}
+
+/* Links in the text: ink text, thick yellow underline (Plotly's toolbar links keep their own look) */
+.text_cell_render a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--yellow);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 4px;
+}
+/* The Continue link reads as a button: white on ink on hover and keyboard focus, keeping the shared yellow underline
+   (padding is always there, so nothing shifts) */
+a.continue-link {
+  color: var(--ink);
+  text-decoration-color: var(--ink);
+  display: inline-block;
+  padding: 0.3em 0.6em;
+  margin-left: -0.6em;
+  border-radius: 6px;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+.continue-link:hover, .continue-link:focus-visible { background: var(--ink); color: white; text-decoration-color: var(--yellow); }
+
+/* Keyboard focus always visible: ink on white, yellow on the dark header and footer */
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.site-header :focus-visible, .site-footer :focus-visible, .skip-link:focus-visible { outline-color: var(--yellow); }
+
+/* Header and stripe stay at the top while scrolling, above charts (Plotly's toolbar uses z-index 1001) */
+.site-top { position: sticky; top: 0; z-index: 2000; }
+.skip-link:focus { z-index: 2001; }
+/* Jump links land below the sticky header instead of under it */
+h1, h2, h3, h4, h5, h6, #content { scroll-margin-top: 7rem; }
+/* On paper the header prints once, at the top */
+@media print { .site-top { position: static; } }
+
+/* Footer: dark bar with the sources and credit */
+.site-footer { background: var(--ink); color: #D1D5DB; }
+</style>
+</head>
+<body>
+{#- First thing a keyboard reaches: jump past the header to the page content (shown only when focused) -#}
+<a href="#content" class="skip-link sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:px-4 focus:py-2 focus:rounded"
+   style="background: var(--ink); color: white;">Skip to content</a>
+<div class="site-top">
+<header class="site-header">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-x-8 gap-y-2">
+    <a class="site-name text-lg" href="index.html">{{ site.get('site_name', 'Weather and TTC Subway Delays') }}</a>
+    {%- if site %}
+    <nav class="site-nav" aria-label="Site">
+      <ul class="flex flex-wrap items-center gap-x-3 gap-y-1 list-none m-0 p-0">
+      {%- for page in site['pages'] %}
+        {%- if not loop.first %}
+        <li class="separator" aria-hidden="true">·</li>
+        {%- endif %}
+        <li><a href="{{ page['html'] }}"{% if page['html'] == site['current'] %} class="yellow-underline" aria-current="page"{% endif %}>{{ page['label'] }}</a></li>
+      {%- endfor %}
+      </ul>
+    </nav>
+    {%- endif %}
+  </div>
+</header>
+<div class="stripe stripe-yellow"></div>
+<div class="stripe stripe-purple"></div>
+<div class="stripe stripe-green"></div>
+</div>
+<main id="content" class="prose prose-lg lg:prose-xl max-w-5xl mx-auto px-4 sm:px-6 py-10">
+{%- endblock header -%}
+
+{#- Keep typography styles away from Plotly charts so they draw as Plotly intends -#}
+{%- block output_group -%}
+  {%- set chart = namespace(found=false) -%}
+  {%- for output in cell.outputs -%}
+    {%- if 'plotly-graph-div' in (output.get('data', {}).get('text/html', '') | string) -%}
+      {%- set chart.found = true -%}
+    {%- endif -%}
+  {%- endfor -%}
+<div class="{{ 'not-prose my-8' if chart.found else '' }}">
+{{ super() }}
+</div>
+{%- endblock output_group -%}
+
+{%- block footer -%}
+{%- set site = resources.get('site', {}) -%}
+{#- The Continue link, worked out in site/build.py from the page list -#}
+{%- if site %}
+<p class="mt-12 text-xl font-semibold">
+  <a class="continue-link yellow-underline" href="{{ site['continue_link']['href'] }}">{{ site['continue_link']['text'] }}</a>
+</p>
+{%- endif %}
+</main>
+<footer class="site-footer">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 py-8 text-center">
+    <p class="text-sm">© 2026 Bo Louie · Built for CKCS149 at The Chang School, Toronto Metropolitan University</p>
+    <p class="text-xs mt-2">Data: City of Toronto Open Data · Environment and Climate Change Canada</p>
+  </div>
+</footer>
+</body>
+</html>
+{%- endblock footer -%}
