@@ -25,6 +25,20 @@
 <script src="https://cdn.tailwindcss.com/3.4.17?plugins=typography"></script>
 {#- Plotly.js, pinned to the version bundled with our installed plotly -#}
 <script src="https://cdn.plot.ly/plotly-4.1.1.min.js" charset="utf-8"></script>
+{#- The site's colours as CSS variables; same values as src/ttc_weather_delays/palette.py (keep the two in step) -#}
+<style>
+:root {
+  --ink: #161616;
+  --red: #DA251D;
+  --grey: #6D6E71;
+  --yellow: #F8C300;
+  --orange: #D9772F;
+  --blue: #0082C9;
+  --highlight-row: #FEF3C7;
+  --muted-text: #4B5563;
+  --border: #E5E7EB;
+}
+</style>
 </head>
 <body class="bg-white">
 <main class="prose prose-slate lg:prose-lg max-w-3xl mx-auto px-4 py-10">
