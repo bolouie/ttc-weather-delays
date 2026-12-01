@@ -7,7 +7,7 @@ import plotly.graph_objects as go
 import plotly.io as pio
 
 INK = "#161616"  # the data: real delay minutes, ordinary bars on the model page
-RED = "#DA251D"  # TTC Red: look here on the model page (10 cm of snow, real higher than the guess)
+RED = "#DA251D"  # TTC Red: look here: what the story asks you to remember (5 am delay minutes on explore; snow and real-above-guess on model)
 GREY = "#6D6E71"  # TTC Grey: ordinary (normal days, weekends, off-peak)
 YELLOW = "#F8C300"  # TTC Line 1 Yellow: where riders feel it on the explore page (bad weather, weekdays, rush hour)
 ORANGE = "#D9772F"  # TTC Line 5 Orange, darkened to pass 3:1 on white: the model's guess; accent on delay-minute tiles
