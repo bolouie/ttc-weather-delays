@@ -3,7 +3,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/><title>Data · Weather and TTC Subway Delays</title><link href="https://fonts.googleapis.com" rel="preconnect"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/><title>Where the numbers come from · Weather and TTC Subway Delays</title><link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com/3.4.17?plugins=typography"></script><script>
 tailwind.config = {
@@ -131,7 +131,72 @@ h1, h2, h3, h4, h5, h6, #content { scroll-margin-top: 7rem; }
 <main class="prose prose-lg lg:prose-xl max-w-5xl mx-auto px-4 sm:px-6 py-10" id="content">
 <div class="cell border-box-sizing text_cell rendered" id="cell-id=0"><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
-<h1 id="Data">Data<a class="anchor-link" href="#Data"></a></h1><p>This page covers where the data comes from and how I cleaned it before analysis. It combines TTC subway delay records with daily weather for Toronto.</p>
+<h1 id="Where-the-numbers-come-from">Where the numbers come from<a class="anchor-link" href="#Where-the-numbers-come-from"></a></h1><p>The TTC keeps a log of problems on the subway. Two out of every three never stopped a train: the trains kept moving, and nobody's trip took any longer. I kept only the delays that made riders wait at least a minute, and matched each one with the weather on the day it happened. That gave me 638 days, each with its delays and its weather.</p>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=f1d06166">
+<div class="">
+<div class="output_wrapper">
+<div class="output">
+<div class="output_area">
+<div class="output_html rendered_html output_subarea"><div aria-label="How the data travels on this page, in five stops" id="journey-dc0bac6e" role="group"><style>
+#journey-dc0bac6e { margin: 24px 0; font-family: Archivo, Arial, sans-serif; color: #161616; }
+#journey-dc0bac6e .map { overflow-x: auto; }
+#journey-dc0bac6e svg { display: block; width: 100%; min-width: 560px; }
+#journey-dc0bac6e .stop { cursor: pointer; }
+#journey-dc0bac6e .panel { border: 1px solid #E5E7EB; border-radius: 12px; padding: 16px 20px; margin-top: 8px; }
+#journey-dc0bac6e .step, #journey-dc0bac6e .text { color: #4B5563; font-size: 0.95rem; }
+#journey-dc0bac6e .number { font-size: 2rem; font-weight: 700; line-height: 1.2; margin-top: 4px; }
+#journey-dc0bac6e .buttons { display: flex; gap: 8px; margin-top: 12px; }
+#journey-dc0bac6e button { border: 1px solid #E5E7EB; border-radius: 8px; background: white; color: #161616;
+                   padding: 6px 16px; font: inherit; cursor: pointer; }
+#journey-dc0bac6e button:disabled { opacity: 0.4; cursor: default; }
+@media print { #journey-dc0bac6e .buttons { display: none; } }
+</style><div class="map"><svg viewbox="0 0 720 280"><line stroke="#F8C300" stroke-width="10" x1="70" x2="600" y1="200" y2="200"></line><line stroke="#00923F" stroke-width="10" x1="600" x2="600" y1="0" y2="200"></line><g class="ring" fill="none" stroke="#161616" transform="translate(70 200)"><g class="ring-circle"><circle r="20" stroke-opacity="0.15" stroke-width="12"></circle><circle r="20" stroke-width="3"></circle></g><g class="ring-box" style="display:none"><rect height="40" rx="14" stroke-opacity="0.15" stroke-width="12" width="56" x="-28" y="-20"></rect><rect height="40" rx="14" stroke-width="3" width="56" x="-28" y="-20"></rect></g></g><g aria-label="Stop 1 of 5: Logged, 47,915" class="stop" role="button" tabindex="0"><circle cx="70" cy="200" fill="white" r="11" stroke="#161616" stroke-width="3"></circle><text fill="#161616" font-size="15" font-weight="700" text-anchor="middle" x="70" y="248">Logged</text><text fill="#4B5563" font-size="14" text-anchor="middle" x="70" y="268">47,915</text></g><g aria-label="Stop 2 of 5: Riders waited, 16,554" class="stop" role="button" tabindex="0"><circle cx="230" cy="200" fill="white" r="11" stroke="#161616" stroke-width="3"></circle><text fill="#161616" font-size="15" font-weight="700" text-anchor="middle" x="230" y="248">Riders waited</text><text fill="#4B5563" font-size="14" text-anchor="middle" x="230" y="268">16,554</text></g><g aria-label="Stop 3 of 5: Counted by day, about 26" class="stop" role="button" tabindex="0"><circle cx="390" cy="200" fill="white" r="11" stroke="#161616" stroke-width="3"></circle><text fill="#161616" font-size="15" font-weight="700" text-anchor="middle" x="390" y="248">Counted by day</text><text fill="#4B5563" font-size="14" text-anchor="middle" x="390" y="268">about 26</text></g><g aria-label="Stop 4 of 5: Weather, 2" class="stop" role="button" tabindex="0"><circle cx="600" cy="90" fill="white" r="11" stroke="#161616" stroke-width="3"></circle><text fill="#161616" font-size="15" font-weight="700" text-anchor="end" x="560" y="88">Weather</text><text fill="#4B5563" font-size="14" text-anchor="end" x="560" y="108">2</text></g><g aria-label="Stop 5 of 5: Matched by date, 638" class="stop" role="button" tabindex="0"><rect fill="white" height="26" rx="8" stroke="#161616" stroke-width="3" width="40" x="580" y="187"></rect><text fill="#161616" font-size="15" font-weight="700" text-anchor="middle" x="600" y="248">Matched by date</text><text fill="#4B5563" font-size="14" text-anchor="middle" x="600" y="268">638</text></g></svg></div><div aria-atomic="true" aria-live="polite" class="panel"><div class="step">Stop 1 of 5</div><div class="number">47,915</div><div class="text">problems the TTC logged on the subway, Jan 2025 to Sep 2026</div></div><div class="buttons"><button class="back" type="button">Back</button><button class="next" type="button">Next</button></div></div><script>
+(function () {
+  const root = document.getElementById("journey-dc0bac6e");
+  const stops = [{"name": "Logged", "number": "47,915", "x": 70, "y": 200, "label": "below", "text": "problems the TTC logged on the subway, Jan 2025 to Sep 2026"}, {"name": "Riders waited", "number": "16,554", "x": 230, "y": 200, "label": "below", "text": "delays that made riders wait at least a minute. The rest, two out of every three, never stopped a train."}, {"name": "Counted by day", "number": "about 26", "x": 390, "y": 200, "label": "below", "text": "delays on an average day across the subway. Counting by day lets each day meet its weather at the next stop."}, {"name": "Weather", "number": "2", "x": 600, "y": 90, "label": "left", "text": "places measuring the weather: downtown Toronto for temperature and precipitation, Pearson Airport for snow and wind"}, {"name": "Matched by date", "number": "638", "x": 600, "y": 200, "label": "below", "transfer": true, "text": "days, each with its delays and its weather. Every weather chart on this site starts here."}];
+  const groups = Array.from(root.querySelectorAll(".stop"));
+  const ring = root.querySelector(".ring");
+  const back = root.querySelector(".back");
+  const next = root.querySelector(".next");
+  let active = 0;
+
+  function show(index, moveFocus) {
+    active = index;
+    const stop = stops[index];
+    ring.setAttribute("transform", "translate(" + stop.x + " " + stop.y + ")");
+    ring.querySelector(".ring-circle").style.display = stop.transfer ? "none" : "";
+    ring.querySelector(".ring-box").style.display = stop.transfer ? "" : "none";
+    root.querySelector(".step").textContent = "Stop " + (index + 1) + " of " + stops.length;
+    root.querySelector(".number").textContent = stop.number;
+    root.querySelector(".text").textContent = stop.text;
+    groups.forEach(function (group, i) {
+      if (i === index) { group.setAttribute("aria-current", "step"); } else { group.removeAttribute("aria-current"); }
+    });
+    back.disabled = index === 0;
+    next.disabled = index === stops.length - 1;
+    if (moveFocus) { groups[index].focus(); }
+  }
+
+  groups.forEach(function (group, i) {
+    group.addEventListener("click", function () { show(i, false); });
+    group.addEventListener("keydown", function (event) {
+      if (event.key === "Enter" || event.key === " ") { event.preventDefault(); show(i, false); }
+    });
+  });
+  back.addEventListener("click", function () { show(active - 1, false); });
+  next.addEventListener("click", function () { show(active + 1, false); });
+  root.querySelector("svg").addEventListener("keydown", function (event) {
+    if (event.key === "ArrowRight" && active < stops.length - 1) { event.preventDefault(); show(active + 1, true); }
+    if (event.key === "ArrowLeft" && active > 0) { event.preventDefault(); show(active - 1, true); }
+  });
+  show(0, false);
+})();
+</script></div>
+</div>
+</div>
 </div>
 </div>
 </div>
@@ -234,7 +299,7 @@ h1, h2, h3, h4, h5, h6, #content { scroll-margin-top: 7rem; }
 </div>
 <div class="cell border-box-sizing text_cell rendered" id="cell-id=25"><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
-<p>Between January 2025 and September 2026, riders waited through 16,554 delays, about 26 every day. Counting them day by day lets me line up each one with the weather on the day it happened.</p>
+<p>Between January 2025 and September 2026, riders waited through 16,554 delays, about 26 on an average day. Counting them day by day lets me line up each one with the weather on the day it happened.</p>
 </div>
 </div>
 </div>
@@ -273,6 +338,8 @@ h1, h2, h3, h4, h5, h6, #content { scroll-margin-top: 7rem; }
 <p>A daily total can tell you a Monday was rough, but not whether the delays hit during the morning rush or which line they were on. So I also kept all 16,554 delays one by one, each with the time it happened and its subway line.</p>
 </div>
 </div>
+</div>
+<div class="cell border-box-sizing code_cell rendered celltag_hide-output" id="cell-id=5a88cf5c">
 </div>
 <p class="mt-12 text-xl font-semibold">
 <a class="continue-link yellow-underline" href="explore.html">Continue to Explore →</a>
