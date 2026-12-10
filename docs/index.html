@@ -104,7 +104,49 @@ h1, h2, h3, h4, h5, h6, #content { scroll-margin-top: 7rem; }
 
 /* Footer: dark bar with the sources and credit */
 .site-footer { background: var(--ink); color: #D1D5DB; }
-</style>
+
+/* Presenter mode (only with ?present, see the script below): hovering a sentence, table row or stat tile washes it light yellow,
+   and selected text turns yellow. Screen only, so print never changes. Charts, the Home tool and the Data map don't match these selectors. */
+@media screen {
+  html.presenting :is(.text_cell_render, .output_html > table, .stat-tile) ::selection { background: var(--yellow); color: var(--ink); }
+}
+@media screen and (hover: hover) {
+  /* Text and tiles: the wash reaches 6px past the edges as a shadow, so nothing moves */
+  html.presenting .text_cell_render :is(p, h2, h3):hover,
+  html.presenting .text_cell_render li:hover:not(:has(li:hover)),
+  html.presenting .stat-tile:hover {
+    background-color: var(--highlight-row);
+    box-shadow: 0 0 0 6px var(--highlight-row);
+    border-radius: 4px;
+  }
+  /* Table rows: a stronger yellow than the key rows (which already use --highlight-row), on the cells so it paints reliably */
+  html.presenting :is(.output_html > table, .text_cell_render table) tbody tr:hover > :is(td, th) {
+    background-color: color-mix(in srgb, var(--yellow) 40%, white);
+  }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  html.presenting .text_cell_render :is(p, li, h2, h3),
+  html.presenting .stat-tile,
+  html.presenting :is(.output_html > table, .text_cell_render table) tbody :is(td, th) {
+    transition: background-color 120ms ease, box-shadow 120ms ease;
+  }
+}
+</style><script>
+(function () {
+  var on = false;
+  try {
+    var flag = new URLSearchParams(location.search).get("present");
+    if (flag !== null) {
+      if (flag === "off") { sessionStorage.removeItem("ttc-present"); } else { sessionStorage.setItem("ttc-present", "1"); }
+    }
+    on = sessionStorage.getItem("ttc-present") === "1";
+  } catch (e) {
+    // Storage blocked: still honour ?present on this page
+    on = /[?&]present(=(?!off(&|$))|&|$)/.test(location.search);
+  }
+  if (on) { document.documentElement.classList.add("presenting"); }
+})();
+</script>
 </head>
 <body><a class="skip-link sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:px-4 focus:py-2 focus:rounded" href="#content" style="background: var(--ink); color: white;">Skip to content</a>
 <div class="site-top">
@@ -150,45 +192,45 @@ h1, h2, h3, h4, h5, h6, #content { scroll-margin-top: 7rem; }
 <div class="output_wrapper">
 <div class="output">
 <div class="output_area">
-<div class="output_html rendered_html output_subarea"><div id="day-like-today-14786470"><style>
-#day-like-today-14786470 { margin: 24px 0; font-family: Archivo, Arial, sans-serif; color: #161616; }
-#day-like-today-14786470 .question { font-size: 1.1rem; font-weight: 700; margin: 16px 0 8px; }
-#day-like-today-14786470 .choices { display: flex; flex-wrap: wrap; gap: 8px; }
-#day-like-today-14786470 button { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left;
+<div class="output_html rendered_html output_subarea"><div id="day-like-today-6a23d8f0"><style>
+#day-like-today-6a23d8f0 { margin: 24px 0; font-family: Archivo, Arial, sans-serif; color: #161616; }
+#day-like-today-6a23d8f0 .question { font-size: 1.1rem; font-weight: 700; margin: 16px 0 8px; }
+#day-like-today-6a23d8f0 .choices { display: flex; flex-wrap: wrap; gap: 8px; }
+#day-like-today-6a23d8f0 button { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left;
                     border: 1px solid #4B5563; border-radius: 10px; background: white; color: #161616;
                     padding: 8px 14px; font: inherit; cursor: pointer; }
-#day-like-today-14786470 button .label { font-weight: 600; }
-#day-like-today-14786470 button .hint { font-size: 0.85rem; color: #4B5563; }
-#day-like-today-14786470 button[aria-pressed="true"] { background: #161616; color: white; border: 2px solid #161616; padding: 7px 13px; }
-#day-like-today-14786470 button[aria-pressed="true"] .hint { color: white; }
-#day-like-today-14786470 button[aria-pressed="false"]:hover { background: #E5E7EB; }
-#day-like-today-14786470 button:focus-visible { outline: 3px solid #161616; outline-offset: 2px; }
-#day-like-today-14786470 .result { border: 1px solid #E5E7EB; border-radius: 12px; padding: 16px 20px; margin-top: 20px; }
-#day-like-today-14786470 .headline { font-size: 2rem; font-weight: 700; line-height: 1.2; }
-#day-like-today-14786470 .line { color: #4B5563; font-size: 1rem; margin-top: 6px; }
-#day-like-today-14786470 { break-inside: avoid; }
+#day-like-today-6a23d8f0 button .label { font-weight: 600; }
+#day-like-today-6a23d8f0 button .hint { font-size: 0.85rem; color: #4B5563; }
+#day-like-today-6a23d8f0 button[aria-pressed="true"] { background: #161616; color: white; border: 2px solid #161616; padding: 7px 13px; }
+#day-like-today-6a23d8f0 button[aria-pressed="true"] .hint { color: white; }
+#day-like-today-6a23d8f0 button[aria-pressed="false"]:hover { background: #E5E7EB; }
+#day-like-today-6a23d8f0 button:focus-visible { outline: 3px solid #161616; outline-offset: 2px; }
+#day-like-today-6a23d8f0 .result { border: 1px solid #E5E7EB; border-radius: 12px; padding: 16px 20px; margin-top: 20px; }
+#day-like-today-6a23d8f0 .headline { font-size: 2rem; font-weight: 700; line-height: 1.2; }
+#day-like-today-6a23d8f0 .line { color: #4B5563; font-size: 1rem; margin-top: 6px; }
+#day-like-today-6a23d8f0 { break-inside: avoid; }
 /* Print the section together: no page break from the heading's cell through the tool's cell, so the line after it follows too */
 .cell:has(h2[id^="How-does-a-day-like-today-compare"]),
-.cell:has(h2[id^="How-does-a-day-like-today-compare"]) ~ .cell:has(~ .cell #day-like-today-14786470),
-.cell:has(#day-like-today-14786470) { break-after: avoid; }
+.cell:has(h2[id^="How-does-a-day-like-today-compare"]) ~ .cell:has(~ .cell #day-like-today-6a23d8f0),
+.cell:has(#day-like-today-6a23d8f0) { break-after: avoid; }
 .cell:has(h2[id^="How-does-a-day-like-today-compare"]) { break-inside: avoid; }
-#day-like-today-14786470 .interactive { display: none; }
-#day-like-today-14786470.js-on .interactive { display: block; }
-#day-like-today-14786470.js-on .fallback { display: none; }
-#day-like-today-14786470 table { border-collapse: collapse; font-size: 0.95rem; margin: 0; }
-#day-like-today-14786470 caption { caption-side: top; text-align: left; font-weight: 700; padding-bottom: 8px; }
-#day-like-today-14786470 th, #day-like-today-14786470 td { border-bottom: 1px solid #E5E7EB; padding: 8px 12px; color: #161616; }
-#day-like-today-14786470 thead th, #day-like-today-14786470 td { text-align: right; }
-#day-like-today-14786470 tbody th { text-align: left; font-weight: 400; padding-left: 0; }
-#day-like-today-14786470 .table-note { color: #4B5563; font-size: 0.85rem; margin-top: 8px; }
+#day-like-today-6a23d8f0 .interactive { display: none; }
+#day-like-today-6a23d8f0.js-on .interactive { display: block; }
+#day-like-today-6a23d8f0.js-on .fallback { display: none; }
+#day-like-today-6a23d8f0 table { border-collapse: collapse; font-size: 0.95rem; margin: 0; }
+#day-like-today-6a23d8f0 caption { caption-side: top; text-align: left; font-weight: 700; padding-bottom: 8px; }
+#day-like-today-6a23d8f0 th, #day-like-today-6a23d8f0 td { border-bottom: 1px solid #E5E7EB; padding: 8px 12px; color: #161616; }
+#day-like-today-6a23d8f0 thead th, #day-like-today-6a23d8f0 td { text-align: right; }
+#day-like-today-6a23d8f0 tbody th { text-align: left; font-weight: 400; padding-left: 0; }
+#day-like-today-6a23d8f0 .table-note { color: #4B5563; font-size: 0.85rem; margin-top: 8px; }
 @media print {
-  #day-like-today-14786470 .interactive, #day-like-today-14786470.js-on .interactive { display: none; }
-  #day-like-today-14786470 .fallback, #day-like-today-14786470.js-on .fallback { display: block; }
+  #day-like-today-6a23d8f0 .interactive, #day-like-today-6a23d8f0.js-on .interactive { display: none; }
+  #day-like-today-6a23d8f0 .fallback, #day-like-today-6a23d8f0.js-on .fallback { display: block; }
 }
-#day-like-today-14786470 .based-on { color: #4B5563; font-size: 0.85rem; margin-top: 8px; }
-</style><div class="interactive"><div class="question" id="day-like-today-14786470-weather">What's the weather?</div><div aria-labelledby="day-like-today-14786470-weather" class="choices" role="group"><button aria-pressed="false" data-weather="Normal" type="button"><span class="label">Normal weather</span><span class="hint">no heavy snow, cold or rain</span></button><button aria-pressed="true" data-weather="Snowy" type="button"><span class="label">Snowy</span><span class="hint">2 cm of snow or more</span></button><button aria-pressed="false" data-weather="Heavy precipitation" type="button"><span class="label">Heavy precipitation</span><span class="hint">10 mm or more of rain or snow</span></button><button aria-pressed="false" data-weather="Very cold" type="button"><span class="label">Very cold</span><span class="hint">−10 °C or colder</span></button></div><div class="question" id="day-like-today-14786470-kind">When are you riding?</div><div aria-labelledby="day-like-today-14786470-kind" class="choices" role="group"><button aria-pressed="true" data-kind="weekday" type="button"><span class="label">Weekday</span></button><button aria-pressed="false" data-kind="weekend" type="button"><span class="label">Weekend</span></button></div><div aria-atomic="true" aria-live="polite" class="result"><div class="headline">About 215 delay minutes</div><div class="line">across the subway on a typical snowy weekday, 40 minutes more than a normal-weather weekday (175).</div><div class="based-on">Based on 27 days like it, Jan 2025 to Sep 2026.</div></div></div><div class="fallback"><table><caption>Typical delay minutes across the subway</caption><thead><tr><td></td><th scope="col">Weekday</th><th scope="col">Weekend</th></tr></thead><tbody><tr><th scope="row">Normal weather (no heavy snow, cold or rain)</th><td>175</td><td>143</td></tr><tr><th scope="row">Snowy (2 cm of snow or more)</th><td>215</td><td>148*</td></tr><tr><th scope="row">Heavy precipitation (10 mm or more of rain or snow)</th><td>216</td><td>148*</td></tr><tr><th scope="row">Very cold (−10 °C or colder)</th><td>332*</td><td>171*</td></tr></tbody></table><p class="table-note">* Based on fewer than 15 days, so one bad day can move the number a lot.</p></div></div><script>
+#day-like-today-6a23d8f0 .based-on { color: #4B5563; font-size: 0.85rem; margin-top: 8px; }
+</style><div class="interactive"><div class="question" id="day-like-today-6a23d8f0-weather">What's the weather?</div><div aria-labelledby="day-like-today-6a23d8f0-weather" class="choices" role="group"><button aria-pressed="false" data-weather="Normal" type="button"><span class="label">Normal weather</span><span class="hint">no heavy snow, cold or rain</span></button><button aria-pressed="true" data-weather="Snowy" type="button"><span class="label">Snowy</span><span class="hint">2 cm of snow or more</span></button><button aria-pressed="false" data-weather="Heavy precipitation" type="button"><span class="label">Heavy precipitation</span><span class="hint">10 mm or more of rain or snow</span></button><button aria-pressed="false" data-weather="Very cold" type="button"><span class="label">Very cold</span><span class="hint">−10 °C or colder</span></button></div><div class="question" id="day-like-today-6a23d8f0-kind">When are you riding?</div><div aria-labelledby="day-like-today-6a23d8f0-kind" class="choices" role="group"><button aria-pressed="true" data-kind="weekday" type="button"><span class="label">Weekday</span></button><button aria-pressed="false" data-kind="weekend" type="button"><span class="label">Weekend</span></button></div><div aria-atomic="true" aria-live="polite" class="result"><div class="headline">About 215 delay minutes</div><div class="line">across the subway on a typical snowy weekday, 40 minutes more than a normal-weather weekday (175).</div><div class="based-on">Based on 27 days like it, Jan 2025 to Sep 2026.</div></div></div><div class="fallback"><table><caption>Typical delay minutes across the subway</caption><thead><tr><td></td><th scope="col">Weekday</th><th scope="col">Weekend</th></tr></thead><tbody><tr><th scope="row">Normal weather (no heavy snow, cold or rain)</th><td>175</td><td>143</td></tr><tr><th scope="row">Snowy (2 cm of snow or more)</th><td>215</td><td>148*</td></tr><tr><th scope="row">Heavy precipitation (10 mm or more of rain or snow)</th><td>216</td><td>148*</td></tr><tr><th scope="row">Very cold (−10 °C or colder)</th><td>332*</td><td>171*</td></tr></tbody></table><p class="table-note">* Based on fewer than 15 days, so one bad day can move the number a lot.</p></div></div><script>
 (function () {
-  const root = document.getElementById("day-like-today-14786470");
+  const root = document.getElementById("day-like-today-6a23d8f0");
   const results = {"Normal": {"weekday": {"headline": "About 175 delay minutes", "line": "across the subway on a typical normal-weather weekday.", "based_on": "Based on 393 days like it, Jan 2025 to Sep 2026."}, "weekend": {"headline": "About 143 delay minutes", "line": "across the subway on a typical normal-weather weekend.", "based_on": "Based on 153 days like it, Jan 2025 to Sep 2026."}}, "Snowy": {"weekday": {"headline": "About 215 delay minutes", "line": "across the subway on a typical snowy weekday, 40 minutes more than a normal-weather weekday (175).", "based_on": "Based on 27 days like it, Jan 2025 to Sep 2026."}, "weekend": {"headline": "About 148 delay minutes", "line": "across the subway on a typical snowy weekend, about the same as a normal-weather weekend (143).", "based_on": "Based on only 9 days like it, Jan 2025 to Sep 2026, so one bad day can move the number a lot."}}, "Heavy precipitation": {"weekday": {"headline": "About 216 delay minutes", "line": "across the subway on a typical heavy-precipitation weekday, 41 minutes more than a normal-weather weekday (175).", "based_on": "Based on 26 days like it, Jan 2025 to Sep 2026."}, "weekend": {"headline": "About 148 delay minutes", "line": "across the subway on a typical heavy-precipitation weekend, about the same as a normal-weather weekend (143).", "based_on": "Based on only 14 days like it, Jan 2025 to Sep 2026, so one bad day can move the number a lot."}}, "Very cold": {"weekday": {"headline": "About 332 delay minutes", "line": "across the subway on a typical very cold weekday, nearly double a normal-weather weekday (175).", "based_on": "Based on only 10 days like it, Jan 2025 to Sep 2026, so one bad day can move the number a lot."}, "weekend": {"headline": "About 171 delay minutes", "line": "across the subway on a typical very cold weekend, 28 minutes more than a normal-weather weekend (143).", "based_on": "Based on only 6 days like it, Jan 2025 to Sep 2026, so one bad day can move the number a lot."}}};
   const chosen = {"weather": "Snowy", "kind": "weekday"};
   root.classList.add("js-on");  // show the buttons and result card, hide the table on screen

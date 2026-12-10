@@ -133,7 +133,51 @@ h1, h2, h3, h4, h5, h6, #content { scroll-margin-top: 7rem; }
 
 /* Footer: dark bar with the sources and credit */
 .site-footer { background: var(--ink); color: #D1D5DB; }
+
+/* Presenter mode (only with ?present, see the script below): hovering a sentence, table row or stat tile washes it light yellow,
+   and selected text turns yellow. Screen only, so print never changes. Charts, the Home tool and the Data map don't match these selectors. */
+@media screen {
+  html.presenting :is(.text_cell_render, .output_html > table, .stat-tile) ::selection { background: var(--yellow); color: var(--ink); }
+}
+@media screen and (hover: hover) {
+  /* Text and tiles: the wash reaches 6px past the edges as a shadow, so nothing moves */
+  html.presenting .text_cell_render :is(p, h2, h3):hover,
+  html.presenting .text_cell_render li:hover:not(:has(li:hover)),
+  html.presenting .stat-tile:hover {
+    background-color: var(--highlight-row);
+    box-shadow: 0 0 0 6px var(--highlight-row);
+    border-radius: 4px;
+  }
+  /* Table rows: a stronger yellow than the key rows (which already use --highlight-row), on the cells so it paints reliably */
+  html.presenting :is(.output_html > table, .text_cell_render table) tbody tr:hover > :is(td, th) {
+    background-color: color-mix(in srgb, var(--yellow) 40%, white);
+  }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  html.presenting .text_cell_render :is(p, li, h2, h3),
+  html.presenting .stat-tile,
+  html.presenting :is(.output_html > table, .text_cell_render table) tbody :is(td, th) {
+    transition: background-color 120ms ease, box-shadow 120ms ease;
+  }
+}
 </style>
+{#- Presenter mode: ?present turns it on and keeps it on across pages for this tab; ?present=off turns it off -#}
+<script>
+(function () {
+  var on = false;
+  try {
+    var flag = new URLSearchParams(location.search).get("present");
+    if (flag !== null) {
+      if (flag === "off") { sessionStorage.removeItem("ttc-present"); } else { sessionStorage.setItem("ttc-present", "1"); }
+    }
+    on = sessionStorage.getItem("ttc-present") === "1";
+  } catch (e) {
+    // Storage blocked: still honour ?present on this page
+    on = /[?&]present(=(?!off(&|$))|&|$)/.test(location.search);
+  }
+  if (on) { document.documentElement.classList.add("presenting"); }
+})();
+</script>
 </head>
 <body>
 {#- First thing a keyboard reaches: jump past the header to the page content (shown only when focused) -#}
